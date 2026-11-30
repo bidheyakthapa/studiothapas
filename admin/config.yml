@@ -7,7 +7,10 @@ backend:
   name: github
   repo: bidheyakthapa/studiothapas
   branch: main
-  # After the move to Cloudflare, sign-in goes through the Sveltia CMS Authenticator:
+  # Temporary: "Sign In with GitHub" still goes through the old Netlify site, which
+  # holds the GitHub login settings. Replace these two lines with `base_url:` once the
+  # Sveltia CMS Authenticator Worker is set up (README step 7), then delete Netlify.
+  site_domain: studiothapas.netlify.app
   # base_url: https://sveltia-cms-auth.<subdomain>.workers.dev
 
 site_url: https://studiothapas.com.np
@@ -16,7 +19,7 @@ media_folder: /images/gallery
 public_folder: /images/gallery
 
 media_libraries:
-  # `all` applies to every storage location (the repository now, Cloudflare R2 later).
+  # `all` applies to every storage location (the repository, and any external storage added later).
   all:
     # Photos are converted in the browser before upload: WebP at quality 92,
     # long edge capped at 4096px (never upscaled), EXIF/GPS data stripped.
@@ -29,12 +32,6 @@ media_libraries:
     # Camera names repeat (IMG_0001.jpg), so add a short unique suffix.
     filename_template: '{{filename}}-{{uuid_short}}'
     slugify_filename: true
-  # Cloudflare R2 photo storage, added after the move to Cloudflare (see README):
-  # cloudflare_r2:
-  #   access_key_id: <R2 Access Key ID>
-  #   bucket: studiothapas-photos
-  #   account_id: <Cloudflare account ID>
-  #   public_url: https://photos.studiothapas.com.np
 
 singletons:
   - name: home

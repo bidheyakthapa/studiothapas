@@ -9,7 +9,7 @@
   const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Thumbnails via Cloudflare Image Transformations. Turn on only after the site is served
   // by Cloudflare and Images → Transformations is enabled for studiothapas.com.np.
-  const CLOUDFLARE_IMAGES = false;
+  const CLOUDFLARE_IMAGES = true;
   const CAN_TRANSFORM = CLOUDFLARE_IMAGES && /(^|\.)studiothapas\.com\.np$/.test(location.hostname);
   const HOME_PREVIEW = 12;
   const SERVICE_PER_PAGE = 12;

@@ -1,0 +1,11 @@
+// Cloudflare Workers settings for the website (static files only, no server code).
+{
+  "name": "studiothapas",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    // Unknown addresses show 404.html instead of a blank page.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

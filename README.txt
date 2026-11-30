@@ -54,48 +54,46 @@ upload photos that were sent through WhatsApp or Messenger: those apps shrink
 them (WhatsApp to 1600px), and the website cannot restore the lost detail.
 
 
-MOVING TO CLOUDFLARE (one-time setup, all on the free plan)
-Why: Netlify's free plan is 300 credits/month (each deploy 15, each GB of
-traffic 20) and can pause the site. Cloudflare Pages has unlimited traffic and
-500 deploys/month; R2 stores 10 GB of photos free with free traffic.
+MOVING TO CLOUDFLARE (one-time setup, free plan, no payment card needed)
+The site runs as a Cloudflare Worker named "studiothapas" that serves the files
+in this repository (settings in wrangler.jsonc; .assetsignore lists files that
+are not published). Photos stay in the GitHub repository; Cloudflare serves them
+and makes small thumbnails for the gallery automatically.
 
- 1. Create a Cloudflare account. Add the site studiothapas.com.np (Free plan).
-    Cloudflare shows two nameservers. Do NOT change them yet.
- 2. Workers & Pages > Create > Pages > Connect to Git > choose the
-    bidheyakthapa/studiothapas repository.
-    Production branch: main. Framework preset: None.
-    Build command: exit 0. Build output directory: /
-    Deploy. It gets a studiothapas.pages.dev address; check that it works.
- 3. At register.com.np, replace the Netlify nameservers with Cloudflare's two.
-    Wait until Cloudflare shows the site as Active (hours to ~2 days).
- 4. Pages project > Custom domains > add studiothapas.com.np and
-    www.studiothapas.com.np. Cloudflare creates the DNS records and HTTPS.
- 5. R2 > Create bucket "studiothapas-photos" (R2 may ask for a card even on the
-    free plan; nothing is charged under 10 GB).
-    Bucket > Settings > Custom Domains > add photos.studiothapas.com.np.
-    Bucket > Settings > CORS policy > paste:
-      [{"AllowedOrigins":["https://studiothapas.com.np","https://www.studiothapas.com.np"],
-        "AllowedMethods":["GET","PUT","DELETE","HEAD"],"AllowedHeaders":["*"],
-        "ExposeHeaders":["ETag"],"MaxAgeSeconds":3000}]
-    R2 > Manage API tokens > Create API token > "Object Read & Write",
-    only this bucket. Keep the Access Key ID and Secret Access Key.
- 6. Images > Transformations > enable for studiothapas.com.np (free: 5,000
-    new thumbnails a month; if exceeded, the site shows the full photo instead).
- 7. Admin sign-in: deploy the Sveltia CMS Authenticator to Workers
+Done so far: nameservers moved to Cloudflare, Worker connected to the GitHub
+repo (studiothapas.bidheyakthapa321.workers.dev), studiothapas.com.np attached,
+Images > Transformations enabled.
+
+Still to do:
+ 1. Worker "studiothapas" > Settings > Domains & Routes > Add > Custom domain >
+    www.studiothapas.com.np  (Cloudflare creates the DNS record and HTTPS.
+    Worker domains do not appear as normal records on the DNS page.)
+ 2. Worker "studiothapas" > Settings > Build > Build watch paths (if offered):
+    Include: *     Exclude: images/*
+    (The admin uploads each photo in its own commit and saves the album text
+    last. This skips a build for every photo-only commit, so one save = one
+    build. The final build still publishes all the photos.)
+ 3. Admin sign-in: deploy the Sveltia CMS Authenticator as a second Worker
     (https://github.com/sveltia/sveltia-cms-auth, "Deploy to Cloudflare Workers"),
-    register its GitHub App (Redirect URI: <worker URL>/callback), install the
-    app on the studiothapas repository, and set the Worker variables
+    register its GitHub App (Redirect URI: <authenticator URL>/callback), install
+    the app on the studiothapas repository, and set the Worker variables
     GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET (as a secret) and
     ALLOWED_DOMAINS = studiothapas.com.np, www.studiothapas.com.np
- 8. Then update the code (admin/config.yml: `base_url` and the `cloudflare_r2`
-    block with the account ID, bucket and Access Key ID; script.js:
-    CLOUDFLARE_IMAGES = true). The Secret Access Key is never put in the
-    code: the admin asks for it once per browser.
- 9. When everything works on Cloudflare, delete the Netlify site.
+ 4. Then in admin/config.yml replace `site_domain: studiothapas.netlify.app`
+    with `base_url: <authenticator URL>`.
+    Until then, "Sign In with GitHub" keeps using the old Netlify site.
+ 5. After step 4 works, delete the Netlify site (not before: the admin login
+    depends on it until then).
+
+Storage limits with photos in GitHub: each photo is about 1-2 MB, and GitHub
+recommends keeping a repository under about 5 GB, so roughly 3,000+ photos.
+If that ever gets close, photos can move to Cloudflare R2 (10 GB free, but it
+needs a payment card on the account) without changing the website.
 
 
 FILES
 - index.html, service/index.html, gallery/index.html, 404.html   Pages
+- wrangler.jsonc, .assetsignore                                  Cloudflare Worker settings
 - style.css, script.js                                           Design and behaviour
 - content/home.json, settings.json, services.json,
   gallery.json, packages.json                                    Content (written by the admin)
