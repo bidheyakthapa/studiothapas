@@ -5,6 +5,8 @@
   "name": "studiothapas",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Before each deploy: turn the blog post files (content/blog/*.md) into content/blog.json.
+  "build": { "command": "node tools/build-blog.mjs", "watch_dir": "content/blog" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

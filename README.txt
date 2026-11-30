@@ -50,7 +50,10 @@ SEO & Sharing
   map coordinates. Services and blog posts each have an optional
   "Google & sharing" section to override their title and description.
 
-Blog Posts
+Blog Posts  (full guide for staff and AI tools: docs/BLOG-GUIDE.md)
+  Each post is one Markdown file in content/blog/. Posts can be written in the
+  admin, or a ready-made .md file can be uploaded to content/blog/ on GitHub
+  (template: docs/blog-post-template.md).
   New Post > title, page address (set it once), date, category (use the same
   spelling each time, e.g. "Portrait Tips"), tags, related service, cover
   photo, short summary and the post itself. Use "Heading 2" for section
@@ -117,7 +120,10 @@ FILES
 - lib/content.js, lib/markdown.js, lib/seo.js                    Shared by script.js and worker.js
 - robots.txt                                                     Tells search engines where the sitemap is
 - content/home.json, settings.json, seo.json, services.json,
-  gallery.json, packages.json, blog.json                         Content (written by the admin)
+  gallery.json, packages.json                                    Content (written by the admin)
+- content/blog/*.md                                              Blog posts, one file each (admin or GitHub upload)
+- tools/build-blog.mjs                                           Runs on every deploy: content/blog/*.md -> content/blog.json
+- docs/BLOG-GUIDE.md, docs/blog-post-template.md                 How to write blog posts (staff, AI tools)
 - images/blog/                                                   Photos uploaded in blog posts
 - images/gallery/                                                Photos uploaded so far
 - admin/index.html, admin/config.yml                             The admin (Sveltia CMS 0.256.1, pinned)
@@ -125,6 +131,7 @@ FILES
 
 To preview locally, serve this folder over HTTP, e.g. `python3 -m http.server`,
 then open http://localhost:8000/ (opening index.html directly will not load content).
+Run `node tools/build-blog.mjs` first so the blog has its content/blog.json.
 That preview shows the pages but not the Worker's additions (sitemap, sharing tags);
 `npx wrangler dev` runs those too.
 

@@ -278,9 +278,16 @@ collections:
   - name: blog
     label: Blog Posts
     label_singular: Post
-    description: Posts appear on the Blog page (newest first), linked from the menu. Tick "Draft" to hide a post while you work on it.
+    description: Posts appear on the Blog page (newest first), linked from the menu. Tick "Draft" to hide a post while you work on it. Full instructions are in docs/BLOG-GUIDE.md in the repository.
     icon: article
-    file: /content/blog.json
+    # One Markdown file per post (content/blog/<page address>.md). Files can also be
+    # uploaded straight to that folder on GitHub; the deploy turns them into
+    # content/blog.json (tools/build-blog.mjs).
+    folder: content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: '{{fields.slug}}'
     identifier_field: title
     summary: '{{title}} · {{date}}'
     sortable_fields:

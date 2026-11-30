@@ -5,3 +5,8 @@ wrangler.jsonc
 worker.js
 README.txt
 node_modules
+tools
+docs
+content/blog
+.gitignore
+.wrangler
