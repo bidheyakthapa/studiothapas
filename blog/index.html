@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO -->
+  <title>Blog | Studio Thapas</title>
+  <meta name="description" content="Photography tips, planning guides and stories from Studio Thapas in Kathmandu, Nepal.">
+  <!-- /SEO -->
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="blog">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/"><span class="brand-mark">ST</span><span>STUDIO <b>THAPAS</b><small>PHOTOGRAPHY • CINEMATOGRAPHY • PRINTING</small></span></a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="siteNav" aria-label="Main">
+    <a href="/" data-section="home">Home</a><a href="/#services" data-section="services">Services</a><a href="/#weddings" data-section="weddings">Wedding</a><a href="/#packages" data-section="packages">Packages</a><a href="/gallery/" data-section="gallery">Gallery</a><a href="/blog/" data-section="blog">Blog</a><a href="/#printing" data-section="printing">Printing</a><a href="/#contact" data-section="contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero blog-hero">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Blog</b></nav>
+  <p class="eyebrow">STORIES · GUIDES · BEHIND THE LENS</p>
+  <h1>Our <em>blog</em></h1>
+  <p>Planning guides, photography tips and stories from our recent sessions in Kathmandu.</p>
+  <form class="blog-search" id="blogSearchForm" role="search">
+    <label class="sr-only" for="blogSearch">Search the blog</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="blogSearch" name="q" placeholder="Search posts, tips and guides…" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="blog-search-clear" id="blogSearchClear" aria-label="Clear search" hidden>×</button>
+  </form>
+</section>
+
+<section class="section gallery-section blog-page" id="posts">
+  <div class="gallery-filters" id="blogFilters" role="group" aria-label="Filter posts by category"></div>
+  <div class="gallery-toolbar"><p id="blogInfo" aria-live="polite"></p><button type="button" class="text-link" id="blogReset" hidden>Show all posts <span aria-hidden="true">×</span></button></div>
+  <div id="blogFeatured"></div>
+  <div class="post-grid" id="blogGrid"></div>
+  <nav class="pagination" id="blogPagination" aria-label="Blog pages"></nav>
+</section>
+
+<section class="section dark-section explore-section">
+  <div class="section-heading reveal"><div><p class="eyebrow">KEEP EXPLORING</p><h2>See our <em>work</em></h2></div><p>Browse real sessions, compare packages or find the right service for your plans.</p></div>
+  <div class="explore-tiles reveal">
+    <a href="/gallery/"><span>01</span><b>Photo Gallery</b><small>Weddings, portraits, newborns and more</small><i class="arrow">→</i></a>
+    <a href="/#packages"><span>02</span><b>Wedding Packages</b><small>Compare collections and prices</small><i class="arrow">→</i></a>
+    <a href="/#services"><span>03</span><b>All Services</b><small>Photography, films, printing and gifts</small><i class="arrow">→</i></a>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="reveal"><p class="eyebrow dark">LET'S TALK</p><h2>Planning something <em>special?</em></h2><p>Tell us your date and plans. We usually reply the same day.</p></div>
+  <div class="button-row reveal"><a class="btn ink" href="/#contact">Send an Enquiry</a><a class="btn ink-outline" href="/gallery/">Browse the Gallery</a></div>
+</section>
+</main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+<script type="module" src="/script.js"></script>
+</body>
+</html>

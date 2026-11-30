@@ -4,9 +4,25 @@
     "title": "Every moment",
     "title_emphasis": "deserves to be remembered.",
     "text": "Beautiful photography, cinematic films and premium printed memories — all under one roof at Studio Thapas.",
-    "images": [
-      "/images/gallery/16x24-ccccccccccc-xxc-f959775c8d12.webp"
-    ]
+    "slides": [
+      {
+        "image": "/images/gallery/16x24-ccccccccccc-xxc-f959775c8d12.webp",
+        "alt": "Bride and groom at their wedding ceremony, photographed by Studio Thapas",
+        "position": "center"
+      },
+      {
+        "image": "/images/gallery/ac0i8590-ed8bd1f18650.webp",
+        "alt": "Wedding couple portrait under a floral arch",
+        "position": "center"
+      },
+      {
+        "image": "/images/gallery/16x24-1-34f17a5f703b.webp",
+        "alt": "Three-generation family portrait in the Studio Thapas studio",
+        "position": "top"
+      }
+    ],
+    "interval": 6,
+    "transition": "slide"
   },
   "services_note": "Passport and visa photos (including USA, Canada and Schengen specifications), ID photos, visa document scanning and printing, cabin crew application photos, ERAS medical residency photos, photo mounting and album design.",
   "packages_intro": "Wedding photography and cinematography collections for different celebrations. Ask us to customise coverage for your date and event plan.",

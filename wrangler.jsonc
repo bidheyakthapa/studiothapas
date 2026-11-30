@@ -1,11 +1,17 @@
-// Cloudflare Workers settings for the website (static files only, no server code).
+// Cloudflare Workers settings for the website.
+// Files are served as they are. For the page addresses in "run_worker_first", worker.js
+// first fills in the search/sharing details from /content/*.json (see worker.js).
 {
   "name": "studiothapas",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
     // Unknown addresses show 404.html instead of a blank page.
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Only these addresses run worker.js; photos, styles and scripts never do.
+    "run_worker_first": ["/", "/index.html", "/service/", "/gallery/", "/blog/", "/blog/post/", "/sitemap.xml", "/blog/feed.xml"]
   }
 }

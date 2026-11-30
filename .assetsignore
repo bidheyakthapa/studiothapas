@@ -2,5 +2,6 @@
 .git
 .assetsignore
 wrangler.jsonc
+worker.js
 README.txt
 node_modules

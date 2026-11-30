@@ -47,12 +47,44 @@ singletons:
           - { name: title, label: Heading }
           - { name: title_emphasis, label: Heading (gold italic second line) }
           - { name: text, label: Intro text, widget: text }
-          - name: images
-            label: Hero photos
-            widget: image
-            multiple: true
+          - name: slides
+            label: Hero photos (slideshow)
+            label_singular: Photo
+            widget: list
             min: 1
-            hint: At least one photo. With two or more, they fade from one to the next. Landscape photos work best.
+            summary: '{{alt}}'
+            hint: Add one or more photos. With two or more they play as a slideshow; drag to change the order. Landscape photos work best.
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - name: alt
+                label: Describe the photo
+                required: false
+                hint: 'For Google and screen readers, e.g. "Bride and groom during the wedding ceremony".'
+              - name: position
+                label: Keep in view
+                widget: select
+                default: center
+                hint: The part of the photo to keep when the screen crops it (useful for portrait photos).
+                options:
+                  - { label: Centre, value: center }
+                  - { label: Top (faces near the top), value: top }
+                  - { label: Bottom, value: bottom }
+                  - { label: Left, value: left }
+                  - { label: Right, value: right }
+          - name: interval
+            label: Seconds per photo
+            widget: number
+            value_type: int
+            min: 3
+            max: 20
+            default: 6
+          - name: transition
+            label: Slideshow effect
+            widget: select
+            default: slide
+            options:
+              - { label: Slide, value: slide }
+              - { label: Fade, value: fade }
       - name: services_note
         label: '"Also available" note under the services'
         widget: text
@@ -90,6 +122,51 @@ singletons:
           - { name: label, label: Name, hint: 'e.g. Instagram' }
           - { name: url, label: Full link, hint: 'e.g. https://www.instagram.com/studiothapasphotography/' }
 
+  - name: seo
+    label: SEO & Sharing
+    icon: travel_explore
+    file: /content/seo.json
+    editor:
+      preview: false
+    fields:
+      - name: site_title
+        label: Website title (home page)
+        hint: Shown in Google results and browser tabs. Aim for 50–60 characters.
+      - name: description
+        label: Website description
+        widget: text
+        hint: The summary Google and WhatsApp/Facebook show for the home page. Aim for 140–160 characters.
+      - name: keywords
+        label: Keywords
+        widget: list
+        required: false
+        hint: Words people search for, separated by commas, e.g. wedding photographer Kathmandu, photo printing Kathmandu
+      - name: share_image
+        label: Default share photo
+        widget: image
+        required: false
+        hint: Shown when the home page is shared on WhatsApp or Facebook. Landscape works best.
+      - name: gallery_description
+        label: Gallery page description
+        widget: text
+        required: false
+      - name: blog_description
+        label: Blog page description
+        widget: text
+        required: false
+      - name: google_verification
+        label: Google Search Console code (optional)
+        required: false
+        hint: 'Only the code from the "HTML tag" method, e.g. abc123XYZ… (not the whole tag).'
+      - name: latitude
+        label: Studio map latitude (optional)
+        required: false
+        hint: 'From Google Maps: right-click the studio and copy the first number, e.g. 27.7215'
+      - name: longitude
+        label: Studio map longitude (optional)
+        required: false
+        hint: The second number, e.g. 85.3790
+
 collections:
   - name: services
     label: Services
@@ -121,6 +198,15 @@ collections:
         widget: list
         required: false
         field: { name: item, label: Item, widget: string }
+      - name: seo
+        label: Google & sharing (optional)
+        widget: object
+        collapsed: true
+        hint: Leave empty to use the name and short description automatically.
+        fields:
+          - { name: title, label: Title in Google, required: false, hint: 'e.g. Wedding Photographer in Kathmandu | Studio Thapas' }
+          - { name: description, label: Description in Google, widget: text, required: false, hint: 140–160 characters. }
+          - { name: keywords, label: Keywords, widget: list, required: false, hint: Separated by commas. }
 
   - name: gallery
     label: Gallery Albums
@@ -188,3 +274,69 @@ collections:
         display_fields: [title]
         search_fields: [title, short_name]
         required: false
+
+  - name: blog
+    label: Blog Posts
+    label_singular: Post
+    description: Posts appear on the Blog page (newest first), linked from the menu. Tick "Draft" to hide a post while you work on it.
+    icon: article
+    file: /content/blog.json
+    identifier_field: title
+    summary: '{{title}} · {{date}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    # Photos added to blog posts are kept separately from the gallery photos.
+    media_folder: /images/blog
+    public_folder: /images/blog
+    editor:
+      preview: false
+    fields:
+      - { name: title, label: Title, hint: 'Clear and specific, e.g. "What to Wear for a Family Portrait Session".' }
+      - name: slug
+        label: Page address
+        hint: 'Lowercase words and dashes, e.g. family-portrait-outfits → studiothapas.com.np/blog/post/?p=family-portrait-outfits. Set it once; changing it later breaks shared links.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only, e.g. wedding-planning-tips']
+      - { name: date, label: Date, widget: datetime, type: date, default: '{{now}}' }
+      - { name: updated, label: Last updated (optional), widget: datetime, type: date, required: false, hint: Set this when you make a big change to an older post. }
+      - name: category
+        label: Category
+        hint: 'One short category, e.g. Wedding Guides, Portrait Tips, Printing & Frames, Behind the Scenes. Use the same spelling each time.'
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        hint: A few words, separated by commas, e.g. wedding, planning, Kathmandu
+      - name: service
+        label: Related service
+        widget: relation
+        collection: services
+        value_field: id
+        display_fields: [title]
+        search_fields: [title, short_name]
+        required: false
+        hint: Shows that service, its photos and its packages under the post, so readers can go straight to booking.
+      - { name: cover, label: Cover photo, widget: image, hint: Shown on the blog cards and at the top of the post. }
+      - { name: cover_alt, label: Describe the cover photo, required: false, hint: For Google and screen readers. }
+      - name: excerpt
+        label: Short summary
+        widget: text
+        hint: One or two sentences for the blog cards, Google and WhatsApp/Facebook previews (about 150 characters).
+      - name: body
+        label: Post
+        widget: markdown
+        hint: 'Use "Heading 2" for section titles. Add photos with the image button; the text in "title" becomes the caption.'
+      - { name: author, label: Author, default: Studio Thapas, required: false }
+      - { name: featured, label: Feature at the top of the Blog page, widget: boolean, default: false }
+      - { name: draft, label: Draft (hidden from the website), widget: boolean, default: false }
+      - name: seo
+        label: Google & sharing (optional)
+        widget: object
+        collapsed: true
+        hint: Leave empty to use the title and short summary automatically.
+        fields:
+          - { name: title, label: Title in Google, required: false }
+          - { name: description, label: Description in Google, widget: text, required: false, hint: 140–160 characters. }
+          - { name: keywords, label: Keywords, widget: list, required: false, hint: Separated by commas. }

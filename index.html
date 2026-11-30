@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO -->
   <title>Studio Thapas | Photography, Films & Printing</title>
   <meta name="description" content="Studio Thapas in Kathmandu: wedding photography and films, portraits, newborn, maternity, graduation, photo printing, custom frames and creative services.">
+  <!-- /SEO -->
   <meta name="theme-color" content="#101010">
   <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +20,12 @@
   <a class="brand" href="/"><span class="brand-mark">ST</span><span>STUDIO <b>THAPAS</b><small>PHOTOGRAPHY • CINEMATOGRAPHY • PRINTING</small></span></a>
   <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
   <nav class="nav" id="siteNav" aria-label="Main">
-    <a href="/" data-section="home">Home</a><a href="/#services" data-section="services">Services</a><a href="/#weddings" data-section="weddings">Wedding</a><a href="/#packages" data-section="packages">Packages</a><a href="/gallery/" data-section="gallery">Gallery</a><a href="/#printing" data-section="printing">Printing</a><a href="/#contact" data-section="contact">Contact</a>
+    <a href="/" data-section="home">Home</a><a href="/#services" data-section="services">Services</a><a href="/#weddings" data-section="weddings">Wedding</a><a href="/#packages" data-section="packages">Packages</a><a href="/gallery/" data-section="gallery">Gallery</a><a href="/blog/" data-section="blog">Blog</a><a href="/#printing" data-section="printing">Printing</a><a href="/#contact" data-section="contact">Contact</a>
   </nav>
 </header>
 
 <main id="main">
-<section class="hero" id="home">
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured photographs">
   <div class="hero-media" id="heroMedia"></div>
   <div class="hero-shade"></div>
   <div class="hero-content" id="heroContent">
@@ -32,7 +34,7 @@
     <p class="hero-copy" id="heroText"></p>
     <div class="hero-actions"><a class="btn gold" href="#contact">Book a Session</a><a class="btn outline" href="#gallery">Explore Our Work</a></div>
   </div>
-  <div class="hero-dots" id="heroDots" role="group" aria-label="Choose hero photo"></div>
+  <div class="hero-controls" id="heroControls" hidden><div class="hero-dots" id="heroDots" role="group" aria-label="Choose hero photo"></div><button class="hero-pause" id="heroPause" type="button" aria-label="Pause slideshow" aria-pressed="false"><span></span></button></div>
   <div class="hero-note">WEDDINGS · PORTRAITS · FILMS · PRINTS</div>
 </section>
 
@@ -61,9 +63,11 @@
 </section>
 
 <section class="section gallery-section" id="gallery">
-  <div class="section-heading reveal"><div><p class="eyebrow">REAL STORIES · RECENT WORK</p><h2>Our <em>gallery</em></h2></div><p>A selection of our latest photographs. Portrait and landscape photos keep their original proportions, so you always see the complete picture.</p></div>
+  <div class="section-heading reveal"><div><p class="eyebrow">REAL STORIES · RECENT WORK</p><h2>Our <em>gallery</em></h2></div><p>A selection of our latest photographs. Click any photo to view it full screen and zoom in. Portrait and landscape photos keep their original proportions.</p></div>
   <div class="gallery-filters" id="homeFilters" role="group" aria-label="Filter gallery by service"></div>
-  <div class="gallery-grid" id="homeGrid" aria-live="polite"></div>
+  <div class="gallery-toolbar"><p id="homeGalleryInfo" aria-live="polite"></p></div>
+  <div class="gallery-grid" id="homeGrid"></div>
+  <nav class="pagination" id="homePagination" aria-label="Gallery pages"></nav>
   <div class="gallery-more" id="homeMore"></div>
 </section>
 
@@ -87,6 +91,6 @@
 </main>
 
 <footer class="site-footer" id="siteFooter"></footer>
-<script src="/script.js"></script>
+<script type="module" src="/script.js"></script>
 </body>
 </html>
