@@ -1,13 +1,5 @@
 [
   {
-    "title": "New",
-    "service": "wedding",
-    "date": "2026-11-17",
-    "photos": [
-      "https://picsum.photos/id/716/1920/1280.webp"
-    ]
-  },
-  {
     "title": "Maternity",
     "service": "newborn-maternity",
     "date": "2026-11-17",
