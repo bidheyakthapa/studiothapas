@@ -7,11 +7,9 @@ backend:
   name: github
   repo: bidheyakthapa/studiothapas
   branch: main
-  # Temporary: "Sign In with GitHub" still goes through the old Netlify site, which
-  # holds the GitHub login settings. Replace these two lines with `base_url:` once the
-  # Sveltia CMS Authenticator Worker is set up (README step 7), then delete Netlify.
-  site_domain: studiothapas.netlify.app
-  # base_url: https://sveltia-cms-auth.<subdomain>.workers.dev
+  # "Sign In with GitHub" goes through the Sveltia CMS Authenticator Worker on Cloudflare,
+  # which uses the "Studio Thapas Admin" OAuth app on GitHub.
+  base_url: https://sveltia-cms-auth.bidheyakthapa321.workers.dev
 
 site_url: https://studiothapas.com.np
 

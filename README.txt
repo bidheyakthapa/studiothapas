@@ -60,30 +60,22 @@ in this repository (settings in wrangler.jsonc; .assetsignore lists files that
 are not published). Photos stay in the GitHub repository; Cloudflare serves them
 and makes small thumbnails for the gallery automatically.
 
-Done so far: nameservers moved to Cloudflare, Worker connected to the GitHub
-repo (studiothapas.bidheyakthapa321.workers.dev), studiothapas.com.np attached,
-Images > Transformations enabled.
+Done: nameservers moved to Cloudflare, Worker "studiothapas" connected to the
+GitHub repo and attached to studiothapas.com.np, Images > Transformations
+enabled, admin sign-in through the "sveltia-cms-auth" Worker
+(https://sveltia-cms-auth.bidheyakthapa321.workers.dev), which uses the
+"Studio Thapas Admin" OAuth app on GitHub (callback: <worker URL>/callback;
+Worker variables GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ALLOWED_DOMAINS).
 
 Still to do:
- 1. Worker "studiothapas" > Settings > Domains & Routes > Add > Custom domain >
-    www.studiothapas.com.np  (Cloudflare creates the DNS record and HTTPS.
-    Worker domains do not appear as normal records on the DNS page.)
+ 1. Worker "studiothapas" > Domains > Add Domain > www.studiothapas.com.np
+    (Cloudflare creates the DNS record and HTTPS itself.)
  2. Worker "studiothapas" > Settings > Build > Build watch paths (if offered):
     Include: *     Exclude: images/*
     (The admin uploads each photo in its own commit and saves the album text
     last. This skips a build for every photo-only commit, so one save = one
     build. The final build still publishes all the photos.)
- 3. Admin sign-in: deploy the Sveltia CMS Authenticator as a second Worker
-    (https://github.com/sveltia/sveltia-cms-auth, "Deploy to Cloudflare Workers"),
-    register its GitHub App (Redirect URI: <authenticator URL>/callback), install
-    the app on the studiothapas repository, and set the Worker variables
-    GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET (as a secret) and
-    ALLOWED_DOMAINS = studiothapas.com.np, www.studiothapas.com.np
- 4. Then in admin/config.yml replace `site_domain: studiothapas.netlify.app`
-    with `base_url: <authenticator URL>`.
-    Until then, "Sign In with GitHub" keeps using the old Netlify site.
- 5. After step 4 works, delete the Netlify site (not before: the admin login
-    depends on it until then).
+ 3. Delete the old Netlify site.
 
 Storage limits with photos in GitHub: each photo is about 1-2 MB, and GitHub
 recommends keeping a repository under about 5 GB, so roughly 3,000+ photos.
