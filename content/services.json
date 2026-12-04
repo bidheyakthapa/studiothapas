@@ -99,7 +99,7 @@
     "short_name": "Product & Corporate",
     "tagline": "For Business",
     "summary": "Product catalogues, business portraits, corporate events, branding visuals and commercial campaigns.",
-    "cover": "/images/gallery/ac0i5977-copy-ccccc-94a530f0d112.webp",
+    "cover": "/images/gallery/ac0i4656_1-8x12-559b474eb143.webp",
     "description": "Clear, attractive images help your business stand out. We photograph products for catalogues and online stores, business portraits for your team and coverage of corporate events.\n\nFor brands and campaigns, we create visuals that match your identity and work across print, web and social media.",
     "highlights": [
       "Product catalogues",
@@ -107,7 +107,12 @@
       "Corporate events",
       "Branding visuals",
       "Commercial campaigns"
-    ]
+    ],
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": []
+    }
   },
   {
     "title": "Photo Printing & Custom Frames",
