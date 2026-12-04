@@ -78,7 +78,7 @@
     "short_name": "Graduation",
     "tagline": "Achievement",
     "summary": "Graduation portraits, group photos, Montessori graduation, school events and graduation framing packages.",
-    "cover": "/images/gallery/ac0i4656_1-8x12-1e187f375b25.webp",
+    "cover": "/images/gallery/ac0i5977-copy-ccccc-copy-66b78eae1e3e.webp",
     "description": "Graduation is a proud moment for students and families alike. We photograph individual graduation portraits, class and group photos, and the ceremony itself.\n\nWe also work with schools and institutions on Montessori graduations, school events and graduation framing packages.",
     "highlights": [
       "Graduation portraits",
@@ -86,7 +86,12 @@
       "Montessori graduation",
       "School events",
       "Graduation framing packages"
-    ]
+    ],
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": []
+    }
   },
   {
     "title": "Product & Corporate Photography",
