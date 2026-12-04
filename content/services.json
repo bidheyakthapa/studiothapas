@@ -115,7 +115,7 @@
     "short_name": "Prints & Frames",
     "tagline": "Printed Memories",
     "summary": "Photo lab prints, albums, canvas, metallic prints, custom frames, wall galleries and lamination.",
-    "cover": "/images/gallery/ac0i4805_1-final-ccc-76d43e2f9e63.webp",
+    "cover": "/images/gallery/ac0i4805_1-final-ccc-d2e33f822e6b.webp",
     "description": "Turn your favourite photographs into something you can hold, display and pass down. Our printing team helps you choose the right size, paper and finish.\n\nWe offer photo lab prints, albums, canvas and metallic prints, custom frames, wall galleries and lamination.",
     "highlights": [
       "Photo lab prints",
@@ -123,7 +123,12 @@
       "Canvas and metallic prints",
       "Custom frames and wall galleries",
       "Lamination"
-    ]
+    ],
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": []
+    }
   },
   {
     "title": "Design, Editing & Restoration",
